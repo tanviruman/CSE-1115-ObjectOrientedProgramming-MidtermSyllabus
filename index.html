@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSE 1115 — Java OOP Exam Preparation Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE6;
+  --border: #E4DFD5;
+  --border-strong: #C8C0B0;
+  --accent: #B91C1C;
+  --accent-light: #FEF2F2;
+  --accent-mid: #F87171;
+  --accent2: #0D9488;
+  --accent2-light: #F0FDF9;
+  --accent3: #2563EB;
+  --accent3-light: #EFF6FF;
+  --amber: #B45309;
+  --amber-light: #FFFBEB;
+  --green: #15803D;
+  --green-light: #F0FDF4;
+  --text: #2C2A25;
+  --text-dim: #7A7060;
+  --text-bright: #1A1815;
+  --heading: #111009;
+  --code-bg: #1A1728;
+  --code-border: #2D2A40;
+  --kw: #FB7185;
+  --st: #34D399;
+  --cm: #6B7280;
+  --fn: #60A5FA;
+  --cl: #FBBF24;
+  --nm: #F87171;
+  --op: #A78BFA;
+  --ty: #5EEAD4;
+  --an: #C084FC;
+  --sidebar-w: 280px;
+}
+html.dark {
+  --bg: #14121F;
+  --surface: #1E1B2E;
+  --surface2: #252235;
+  --border: #2D2A40;
+  --border-strong: #403C58;
+  --text: #C8C4BC;
+  --text-dim: #8A8070;
+  --text-bright: #EDE9E0;
+  --heading: #F5F1E8;
+  --accent-light: #2D1515;
+  --accent2-light: #0D2420;
+  --accent3-light: #0D1A3A;
+  --amber-light: #2A1E0A;
+  --green-light: #0A2015;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.78;
+}
+
+/* PROGRESS BAR */
+#scroll-bar{
+  position:fixed;top:0;left:0;right:0;height:2px;
+  background:var(--accent);
+  transform-origin:left;transform:scaleX(0);
+  z-index:9999;transition:transform 0.1s linear;
+}
+
+/* SIDEBAR */
+#sidebar{
+  width:var(--sidebar-w);
+  position:fixed;top:0;left:0;bottom:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  overflow-y:auto;z-index:100;
+  display:flex;flex-direction:column;
+}
+#sidebar::-webkit-scrollbar{width:3px;}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.sb-head{
+  padding:24px 20px 18px;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:var(--surface);z-index:1;
+}
+.sb-label{
+  font-family:'Fira Code',monospace;font-size:9px;
+  color:var(--accent-mid);letter-spacing:0.14em;
+  text-transform:uppercase;margin-bottom:5px;
+}
+.sb-title{
+  font-family:'Instrument Serif',serif;
+  font-size:15px;color:var(--heading);font-weight:400;line-height:1.35;
+}
+.sb-prog{height:2px;background:var(--border);border-radius:2px;margin-top:12px;overflow:hidden;}
+.sb-prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s;width:0%;}
+.sb-prog-label{font-size:10px;color:var(--text-dim);margin-top:4px;font-family:'Fira Code',monospace;}
+nav{padding:10px 0;flex:1;}
+.nav-section{
+  padding:6px 20px 2px;
+  font-family:'Fira Code',monospace;font-size:9px;
+  color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;
+  margin-top:8px;
+}
+.nav-link{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 20px;text-decoration:none;
+  color:var(--text-dim);font-size:12.5px;font-weight:400;
+  transition:all 0.15s;border-left:2px solid transparent;
+}
+.nav-link:hover{color:var(--text-bright);background:var(--surface2);}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-light);}
+.nav-num{font-family:'Fira Code',monospace;font-size:9px;color:var(--border-strong);min-width:18px;}
+.nav-link.active .nav-num{color:var(--accent-mid);}
+.sb-footer{
+  padding:16px 20px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.theme-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--text-dim);font-family:'Fira Code',monospace;
+  font-size:10px;padding:5px 10px;border-radius:4px;cursor:pointer;
+  transition:all 0.15s;
+}
+.theme-btn:hover{border-color:var(--accent-mid);color:var(--accent);}
+
+/* MAIN */
+#main{
+  margin-left:var(--sidebar-w);flex:1;
+  max-width:880px;padding:60px 64px 120px;
+}
+
+/* HERO */
+.hero{margin-bottom:64px;padding-bottom:48px;border-bottom:1px solid var(--border);}
+.hero-eye{
+  font-family:'Fira Code',monospace;font-size:10px;
+  letter-spacing:0.14em;color:var(--text-dim);text-transform:uppercase;margin-bottom:16px;
+}
+.hero h1{
+  font-family:'Instrument Serif',serif;font-size:48px;
+  color:var(--heading);line-height:1.1;margin-bottom:16px;font-weight:400;
+}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:15px;color:var(--text-dim);max-width:520px;line-height:1.72;margin-bottom:24px;}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.tag{
+  font-family:'Fira Code',monospace;font-size:10px;
+  padding:3px 10px;border-radius:3px;
+  background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);
+}
+.tag.red{background:var(--accent-light);border-color:#FCA5A5;color:var(--accent);}
+.tag.green{background:var(--green-light);border-color:#86EFAC;color:var(--green);}
+.tag.blue{background:var(--accent3-light);border-color:#93C5FD;color:var(--accent3);}
+.tag.amber{background:var(--amber-light);border-color:#FCD34D;color:var(--amber);}
+
+/* CHAPTERS */
+.chapter{
+  margin-bottom:72px;padding-top:8px;
+  opacity:0;transform:translateY(16px);
+  transition:opacity 0.5s ease,transform 0.5s ease;
+}
+.chapter.visible{opacity:1;transform:translateY(0);}
+.ch-eye{
+  font-family:'Fira Code',monospace;font-size:9px;
+  letter-spacing:0.12em;color:var(--text-dim);text-transform:uppercase;margin-bottom:10px;
+}
+.ch-title{
+  font-family:'Instrument Serif',serif;font-size:32px;
+  color:var(--heading);font-weight:400;margin-bottom:20px;line-height:1.15;
+}
+.ch-title em{font-style:italic;color:var(--accent);}
+.divider{height:1px;background:var(--border);margin:32px 0;}
+
+/* TYPOGRAPHY */
+h3{font-size:15px;font-weight:600;color:var(--heading);margin:24px 0 10px;}
+h4{font-size:13px;font-weight:600;color:var(--text-dim);margin:18px 0 8px;text-transform:uppercase;letter-spacing:0.05em;}
+p{margin-bottom:12px;}
+ul,ol{margin:8px 0 12px 20px;}
+li{margin-bottom:4px;}
+strong{font-weight:600;color:var(--text-bright);}
+code{
+  font-family:'Fira Code',monospace;font-size:12.5px;
+  background:var(--surface2);border:1px solid var(--border);
+  padding:1px 5px;border-radius:3px;color:var(--accent);
+}
+
+/* CALLOUTS */
+.callout{
+  border-radius:6px;padding:16px 18px;margin:16px 0;
+  border-left:3px solid;
+}
+.callout-info{background:var(--accent3-light);border-color:var(--accent3);}
+.callout-info .ci{color:var(--accent3);}
+.callout-warn{background:var(--amber-light);border-color:var(--amber);}
+.callout-warn .ci{color:var(--amber);}
+.callout-danger{background:var(--accent-light);border-color:var(--accent);}
+.callout-danger .ci{color:var(--accent);}
+.callout-success{background:var(--green-light);border-color:var(--green);}
+.callout-success .ci{color:var(--green);}
+.callout-label{
+  font-family:'Fira Code',monospace;font-size:10px;
+  font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:6px;
+}
+.callout p{margin-bottom:0;}
+
+/* CODE BLOCKS */
+.code-block{
+  background:var(--code-bg);border:1px solid var(--code-border);
+  border-radius:8px;overflow:hidden;margin:16px 0;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;border-bottom:1px solid var(--code-border);
+}
+.code-dots{display:flex;gap:6px;}
+.code-dot{width:10px;height:10px;border-radius:50%;}
+.d1{background:#FF5F57;}.d2{background:#FEBC2E;}.d3{background:#28C840;}
+.code-lang{
+  font-family:'Fira Code',monospace;font-size:10px;
+  color:#6B6A80;letter-spacing:0.1em;text-transform:uppercase;
+}
+.copy-btn{
+  background:none;border:1px solid #3D3A50;color:#6B6A80;
+  font-family:'Fira Code',monospace;font-size:10px;
+  padding:3px 10px;border-radius:3px;cursor:pointer;
+  display:flex;align-items:center;gap:5px;transition:all 0.15s;
+}
+.copy-btn:hover{border-color:#FB7185;color:#FB7185;}
+.copy-btn.copied{border-color:#34D399;color:#34D399;}
+.copy-icon{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.5;}
+pre{
+  padding:20px;overflow-x:auto;font-family:'Fira Code',monospace;
+  font-size:13px;line-height:1.72;color:#C8C4BC;
+}
+pre::-webkit-scrollbar{height:4px;}
+pre::-webkit-scrollbar-thumb{background:var(--code-border);border-radius:2px;}
+.kw{color:#FB7185;}
+.st{color:#34D399;}
+.cm{color:#6B7280;font-style:italic;}
+.fn{color:#60A5FA;}
+.cl{color:#FBBF24;}
+.nm{color:#F87171;}
+.op{color:#A78BFA;}
+.ty{color:#5EEAD4;}
+.an{color:#C084FC;}
+
+/* OUTPUT BOX */
+.output-box{
+  background:#0D0B17;border:1px solid #2D2A40;
+  border-radius:6px;padding:16px 20px;margin:12px 0;
+  font-family:'Fira Code',monospace;font-size:12.5px;
+  color:#A0F0B0;line-height:1.7;
+}
+.output-label{
+  font-family:'Fira Code',monospace;font-size:9px;
+  color:#6B6A80;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+/* EXAM QUESTION CARD */
+.exam-card{
+  border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;margin:20px 0;
+}
+.exam-card-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;background:var(--surface2);border-bottom:1px solid var(--border);
+}
+.exam-card-title{font-size:13px;font-weight:600;color:var(--heading);}
+.exam-meta{display:flex;gap:8px;align-items:center;}
+.exam-badge{
+  font-family:'Fira Code',monospace;font-size:10px;
+  padding:2px 8px;border-radius:3px;
+}
+.marks{background:var(--accent-light);color:var(--accent);border:1px solid #FCA5A5;}
+.term{background:var(--accent3-light);color:var(--accent3);border:1px solid #93C5FD;}
+.exam-card-body{padding:18px;}
+
+/* STEP BOX */
+.step-box{
+  border:1px solid var(--border);border-radius:6px;
+  overflow:hidden;margin:12px 0;
+}
+.step-row{
+  display:flex;align-items:flex-start;gap:0;
+  border-bottom:1px solid var(--border);
+}
+.step-row:last-child{border-bottom:none;}
+.step-num{
+  min-width:44px;padding:10px 0 10px 16px;
+  font-family:'Fira Code',monospace;font-size:11px;
+  color:var(--accent);border-right:1px solid var(--border);
+  background:var(--accent-light);display:flex;align-items:flex-start;
+}
+.step-content{padding:10px 16px;font-size:13.5px;}
+
+/* TRACE TABLE */
+.trace-table{
+  width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;
+}
+.trace-table th{
+  background:var(--surface2);padding:8px 12px;text-align:left;
+  border:1px solid var(--border);font-weight:600;
+  font-family:'Fira Code',monospace;font-size:11px;color:var(--text-dim);
+}
+.trace-table td{
+  padding:7px 12px;border:1px solid var(--border);
+  font-family:'Fira Code',monospace;font-size:12px;
+  vertical-align:top;
+}
+.trace-table tr:nth-child(even) td{background:var(--surface2);}
+.trace-hl td{background:var(--accent-light)!important;color:var(--accent);font-weight:600;}
+
+/* PITFALL */
+.pitfall{
+  background:var(--accent-light);border:1px solid #FCA5A5;
+  border-radius:6px;padding:16px 18px;margin:16px 0;
+}
+.pitfall-head{
+  font-family:'Fira Code',monospace;font-size:10px;
+  color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;
+  font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.pitfall ul{margin-left:16px;}
+.pitfall li{margin-bottom:6px;font-size:13.5px;}
+
+/* STRATEGY CARD */
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+.strategy-card{
+  border:1px solid var(--border);border-radius:6px;
+  padding:14px 16px;background:var(--surface);
+}
+.strategy-icon{font-size:20px;margin-bottom:8px;}
+.strategy-title{font-size:12px;font-weight:700;color:var(--heading);margin-bottom:4px;letter-spacing:0.02em;}
+.strategy-desc{font-size:12.5px;color:var(--text-dim);}
+
+/* TOPIC PILL */
+.topic-pill{
+  display:inline-block;
+  font-family:'Fira Code',monospace;font-size:10px;
+  padding:3px 10px;border-radius:20px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text-dim);margin:2px;
+}
+
+/* ANALYSIS GRID */
+.analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0;}
+.analysis-card{
+  border:1px solid var(--border);border-radius:6px;
+  padding:14px 16px;background:var(--surface);text-align:center;
+}
+.analysis-num{
+  font-family:'Instrument Serif',serif;font-size:32px;
+  color:var(--accent);margin-bottom:2px;
+}
+.analysis-label{font-size:11px;color:var(--text-dim);}
+
+/* INLINE CODE NOTE */
+.inline-note{
+  background:var(--amber-light);border:1px solid #FCD34D;
+  border-radius:4px;padding:8px 12px;margin:8px 0;
+  font-size:13px;color:var(--amber);
+}
+
+/* CONCEPT BOX */
+.concept-box{
+  border:1px solid var(--border);border-radius:6px;
+  padding:16px 18px;background:var(--surface);margin:16px 0;
+}
+.concept-box-title{
+  font-size:12px;font-weight:700;color:var(--accent2);
+  text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;
+}
+
+/* FOOTER */
+.footer{
+  border-top:1px solid var(--border);margin-top:80px;
+  padding:32px 0 0;font-size:13px;color:var(--text-dim);
+}
+
+/* REVEAL ANSWER */
+.reveal-area{margin-top:12px;}
+.reveal-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--text-dim);font-family:'Fira Code',monospace;
+  font-size:11px;padding:6px 14px;border-radius:4px;cursor:pointer;
+  transition:all 0.15s;
+}
+.reveal-btn:hover{border-color:var(--accent);color:var(--accent);}
+.reveal-answer{
+  display:none;margin-top:12px;
+  background:var(--code-bg);border:1px solid var(--code-border);
+  border-radius:6px;padding:16px 20px;
+  font-family:'Fira Code',monospace;font-size:12.5px;
+  color:#A0F0B0;line-height:1.7;white-space:pre-wrap;
+}
+.reveal-answer.show{display:block;}
+
+/* QUICK REF */
+.quick-ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+.qr-card{
+  border:1px solid var(--border);border-radius:6px;
+  padding:14px 16px;background:var(--surface);
+}
+.qr-title{
+  font-family:'Fira Code',monospace;font-size:10px;
+  color:var(--accent2);text-transform:uppercase;letter-spacing:0.1em;
+  margin-bottom:8px;font-weight:600;
+}
+.qr-card code{font-size:11.5px;}
+
+/* CHECKLIST */
+.checklist{list-style:none;margin:12px 0;}
+.checklist li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:6px 0;border-bottom:1px solid var(--border);font-size:13.5px;
+}
+.checklist li:last-child{border-bottom:none;}
+.cb{
+  width:16px;height:16px;min-width:16px;
+  border:1.5px solid var(--border-strong);border-radius:3px;
+  cursor:pointer;margin-top:3px;transition:all 0.15s;
+}
+.cb.checked{background:var(--accent);border-color:var(--accent);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #sidebar{display:none;}
+  #main{margin-left:0;padding:32px 24px 80px;}
+  .analysis-grid{grid-template-columns:1fr 1fr;}
+  .strategy-grid{grid-template-columns:1fr;}
+  .quick-ref-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div id="scroll-bar"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sb-head">
+    <div class="sb-label">CSE 1115 · UIU</div>
+    <div class="sb-title">Java OOP<br>Exam Prep Guide</div>
+    <div class="sb-prog"><div class="sb-prog-fill" id="progress-fill"></div></div>
+    <div class="sb-prog-label" id="progress-label">0% complete</div>
+  </div>
+  <nav>
+    <div class="nav-section">Overview</div>
+    <a class="nav-link" href="#analysis"><span class="nav-num">00</span>Exam Analysis</a>
+    <a class="nav-link" href="#strategy"><span class="nav-num">01</span>Full Marks Strategy</a>
+    <div class="nav-section">12 Core Topics</div>
+    <a class="nav-link" href="#t01"><span class="nav-num">01</span>Class, Object, Constructor</a>
+    <a class="nav-link" href="#t02"><span class="nav-num">02</span>this Keyword</a>
+    <a class="nav-link" href="#t03"><span class="nav-num">03</span>Encapsulation</a>
+    <a class="nav-link" href="#t04"><span class="nav-num">04</span>Static vs Non-static</a>
+    <a class="nav-link" href="#t05"><span class="nav-num">05</span>Constructor Overloading</a>
+    <a class="nav-link" href="#t06"><span class="nav-num">06</span>Inheritance &amp; super</a>
+    <a class="nav-link" href="#t07"><span class="nav-num">07</span>Method Overriding</a>
+    <a class="nav-link" href="#t08"><span class="nav-num">08</span>Parent Ref, Child Object</a>
+    <a class="nav-link" href="#t09"><span class="nav-num">09</span>instanceof &amp; Casting</a>
+    <a class="nav-link" href="#t10"><span class="nav-num">10</span>Execution Order</a>
+    <a class="nav-link" href="#t11"><span class="nav-num">11</span>Reference vs New Object</a>
+    <a class="nav-link" href="#t12"><span class="nav-num">12</span>Access Modifiers</a>
+    <div class="nav-section">Extras</div>
+    <a class="nav-link" href="#quickref"><span class="nav-num">✦</span>Quick Reference</a>
+    <a class="nav-link" href="#checklist"><span class="nav-num">✦</span>Final Checklist</a>
+  </nav>
+  <div class="sb-footer">
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-label">Light mode</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eye">United International University · Department of CSE</div>
+  <h1>Java OOP<br><em>Ultimate Exam Guide</em></h1>
+  <p class="hero-sub">A complete, question-by-question exam preparation guide for CSE 1115. Covers all 12 core topics with solutions from Fall 2025, Summer 2025, and Spring 2025 mid-term papers.</p>
+  <div class="hero-tags">
+    <span class="tag red">30 Marks · 90 Minutes</span>
+    <span class="tag blue">5 Questions</span>
+    <span class="tag green">12 Topics Covered</span>
+    <span class="tag amber">3 Past Papers Analyzed</span>
+  </div>
+</div>
+
+<!-- EXAM ANALYSIS -->
+<section class="chapter" id="analysis">
+  <div class="ch-eye">Section 00</div>
+  <h2 class="ch-title">Exam Paper <em>Analysis</em></h2>
+
+  <div class="analysis-grid">
+    <div class="analysis-card">
+      <div class="analysis-num">30</div>
+      <div class="analysis-label">Total Marks</div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-num">5</div>
+      <div class="analysis-label">Questions (all compulsory)</div>
+    </div>
+    <div class="analysis-card">
+      <div class="analysis-num">90</div>
+      <div class="analysis-label">Minutes</div>
+    </div>
+  </div>
+
+  <h3>Question-by-Question Pattern (Across 3 Papers)</h3>
+
+  <table class="trace-table">
+    <thead>
+      <tr>
+        <th>Q#</th>
+        <th>Fall 2025 Topic</th>
+        <th>Summer 2025 Topic</th>
+        <th>Spring 2025 Topic</th>
+        <th>Marks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Q1</td><td>Jagged 2D Array of Objects</td><td>Jagged 2D Array (Seat)</td><td>Output trace + Constructor OL</td><td>5–6</td>
+      </tr>
+      <tr>
+        <td>Q2</td><td>Output Tracing (static/instance)</td><td>Output Tracing (2 classes)</td><td>Inheritance / super</td><td>6</td>
+      </tr>
+      <tr>
+        <td>Q3</td><td>Encapsulation / Fix Errors</td><td>Inheritance + Fix Errors</td><td>Error Correction (Vehicle)</td><td>6</td>
+      </tr>
+      <tr>
+        <td>Q4</td><td>Inheritance Hierarchy (diagram)</td><td>Method Overloading</td><td>Encapsulation Fix</td><td>6–7</td>
+      </tr>
+      <tr>
+        <td>Q5</td><td>Polymorphism + Method OL</td><td>Polymorphism / Casting</td><td>Reference copy + Box output</td><td>5–6</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Topic Weight Analysis</h3>
+  <p>Based on frequency across all three papers, the highest-yield topics are:</p>
+  <ul>
+    <li><strong>Execution Order (Static block / Instance block / Constructor):</strong> Appears as a dedicated 6-mark output-tracing question in EVERY paper. Memorise the exact order.</li>
+    <li><strong>Inheritance &amp; super:</strong> Every paper has at least 7–13 marks worth of inheritance content spread across multiple questions.</li>
+    <li><strong>Encapsulation &amp; Access Modifiers:</strong> Consistently tested through "fix this code" questions — finding where <code>private</code>, <code>final</code>, or getter/setter violations occur.</li>
+    <li><strong>Arrays of Objects (Jagged/2D):</strong> Q1 in almost every paper. Easy marks if you know the syntax.</li>
+    <li><strong>Polymorphism / Parent Reference / Casting:</strong> High-mark question (6–7) in every paper.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <div class="callout-label ci">⚠ High-Risk Topics</div>
+    <p>The output-tracing questions (Q2 in Fall/Summer) are worth 6 marks and have zero partial credit for wrong order. Practise Step 10 (Execution Order) until it becomes mechanical.</p>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section class="chapter" id="strategy">
+  <div class="ch-eye">Section 01</div>
+  <h2 class="ch-title">Full Marks <em>Strategy</em></h2>
+
+  <h3>Time Allocation (90 minutes, 30 marks)</h3>
+  <div class="step-box">
+    <div class="step-row"><div class="step-num">Step 1</div><div class="step-content"><strong>Read all 5 questions first (3 min).</strong> Identify which questions you can answer perfectly. Star them.</div></div>
+    <div class="step-row"><div class="step-num">Step 2</div><div class="step-content"><strong>Answer easiest questions first.</strong> Jagged arrays and inheritance diagrams are usually the safest — do these first.</div></div>
+    <div class="step-row"><div class="step-num">Step 3</div><div class="step-content"><strong>Spend max 18 minutes per question.</strong> 5 × 18 = 90 min. Never exceed this per question or you risk leaving others blank.</div></div>
+    <div class="step-row"><div class="step-num">Step 4</div><div class="step-content"><strong>For output tracing:</strong> Build a variable table on paper. Track each variable's value as you step through line-by-line. Never guess.</div></div>
+    <div class="step-row"><div class="step-num">Step 5</div><div class="step-content"><strong>For inheritance "fix the code" questions:</strong> Read the expected output first, then work backwards to identify what methods/constructors are missing.</div></div>
+  </div>
+
+  <h3>Code Writing Rules (How to Score Maximum Marks)</h3>
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <div class="strategy-icon">🔤</div>
+      <div class="strategy-title">Always Write Access Modifiers</div>
+      <div class="strategy-desc">Never leave out <code>public</code>, <code>private</code>, <code>protected</code>. Examiners look for this specifically.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🔒</div>
+      <div class="strategy-title">Add @Override Annotations</div>
+      <div class="strategy-desc">Write <code>@Override</code> before every overridden method. It signals you know what you are doing.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">⬆️</div>
+      <div class="strategy-title">super() Always First</div>
+      <div class="strategy-desc">In any child constructor, write <code>super(...)</code> as the very first statement. Forgetting this = wrong output.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">🧱</div>
+      <div class="strategy-title">Include All Constructors</div>
+      <div class="strategy-desc">For "implement class hierarchy" questions, write constructors for EVERY class in the diagram. Even a 1-line constructor matters.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">📋</div>
+      <div class="strategy-title">Show Your Trace Table</div>
+      <div class="strategy-desc">For output questions, write a small variable tracking table beside your answer. Shows your reasoning = partial credit.</div>
+    </div>
+    <div class="strategy-card">
+      <div class="strategy-icon">❌</div>
+      <div class="strategy-title">Mark Compile Errors Clearly</div>
+      <div class="strategy-desc">When asked to find errors, write "COMPILE ERROR:" or "RUNTIME ERROR:" clearly to show you know the distinction.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-success">
+    <div class="callout-label ci">✓ The Golden Rule</div>
+    <p>For every class diagram question: implement in this order → <strong>Parent class first</strong>, then child classes. In each class: fields → constructor(s) → methods. This order prevents missing anything.</p>
+  </div>
+</section>
+
+<!-- TOPIC 1 -->
+<section class="chapter" id="t01">
+  <div class="ch-eye">Topic 01</div>
+  <h2 class="ch-title">Class, Object, <em>Constructor</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>A <strong>class</strong> is a blueprint. An <strong>object</strong> is an instance of a class (created with <code>new</code>). A <strong>constructor</strong> is a special method with the same name as the class, no return type, called automatically when an object is created.</p>
+    <ul>
+      <li>If you write no constructor, Java provides a default no-arg constructor.</li>
+      <li>If you write ANY constructor, Java removes the default one.</li>
+      <li>A constructor can call another constructor using <code>this(...)</code>.</li>
+    </ul>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Q1(a) — Write a Student Constructor</div>
+      <div class="exam-meta">
+        <span class="exam-badge marks">5 marks</span>
+        <span class="exam-badge term">Fall 2025</span>
+      </div>
+    </div>
+    <div class="exam-card-body">
+      <p>Complete the <code>Student</code> class so that <code>new Student("Anwar", 501, 3.65)</code> works.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="kw">class</span> <span class="cl">Student</span> {
+    <span class="ty">String</span> name;
+    <span class="ty">int</span> id;
+    <span class="ty">double</span> cgpa;
+
+    <span class="cm">// Task A: Constructor (3 parameters matching the fields)</span>
+    <span class="kw">public</span> <span class="cl">Student</span>(<span class="ty">String</span> name, <span class="ty">int</span> id, <span class="ty">double</span> cgpa) {
+        <span class="kw">this</span>.name = name;   <span class="cm">// "this.name" = field, "name" = parameter</span>
+        <span class="kw">this</span>.id   = id;
+        <span class="kw">this</span>.cgpa = cgpa;
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Q1(b,c,d) — Jagged 2D Array of Student Objects</div>
+      <div class="exam-meta">
+        <span class="exam-badge marks">5 marks</span>
+        <span class="exam-badge term">Fall 2025</span>
+      </div>
+    </div>
+    <div class="exam-card-body">
+      <p>Declare, allocate, and fill a jagged array: Row 0 → 2 students, Row 1 → 1, Row 2 → 3.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="cl">Scanner</span> scn = <span class="kw">new</span> <span class="cl">Scanner</span>(<span class="cl">System</span>.in);
+
+<span class="cm">// Task B: Declare jagged 2D array (3 rows, no columns yet)</span>
+<span class="cl">Student</span>[][] arr = <span class="kw">new</span> <span class="cl">Student</span>[<span class="nm">3</span>][];
+
+<span class="cm">// Task C: Allocate each row with fixed sizes</span>
+arr[<span class="nm">0</span>] = <span class="kw">new</span> <span class="cl">Student</span>[<span class="nm">2</span>];
+arr[<span class="nm">1</span>] = <span class="kw">new</span> <span class="cl">Student</span>[<span class="nm">1</span>];
+arr[<span class="nm">2</span>] = <span class="kw">new</span> <span class="cl">Student</span>[<span class="nm">3</span>];
+
+<span class="cm">// Task D: Nested loops — take input, create objects, store</span>
+<span class="kw">for</span> (<span class="ty">int</span> i = <span class="nm">0</span>; i &lt; arr.length; i++) {
+    <span class="kw">for</span> (<span class="ty">int</span> j = <span class="nm">0</span>; j &lt; arr[i].length; j++) {
+        <span class="ty">String</span> name = scn.next();
+        <span class="ty">int</span>    id   = scn.nextInt();
+        <span class="ty">double</span> cgpa = scn.nextDouble();
+        arr[i][j] = <span class="kw">new</span> <span class="cl">Student</span>(name, id, cgpa);
+    }
+}
+scn.close();</pre>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-label ci">📌 Key Syntax</div>
+        <p>Jagged 2D array: <code>Type[][] name = new Type[rows][];</code> — you only specify rows at first. Then each row is separately allocated: <code>name[i] = new Type[cols];</code> This allows different row lengths.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Forgetting <code>this.field = parameter</code>:</strong> When parameter names match field names, you MUST use <code>this</code>. Without it, <code>name = name</code> assigns the parameter to itself — the field stays <code>null</code>.</li>
+      <li><strong>Wrong jagged declaration:</strong> <code>Student[][] arr = new Student[3][3]</code> is a REGULAR 2D array, not jagged. For jagged, leave the second dimension empty: <code>new Student[3][]</code>.</li>
+      <li><strong>Allocating objects vs allocating array cells:</strong> After <code>arr[0] = new Student[2]</code>, arr[0][0] and arr[0][1] are <code>null</code>. You still need <code>arr[0][0] = new Student(...)</code>.</li>
+      <li><strong>Using <code>scn.nextLine()</code> for String after <code>nextInt()</code>:</strong> Always use <code>scn.next()</code> for single-word strings after numeric inputs to avoid newline issues.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 2 -->
+<section class="chapter" id="t02">
+  <div class="ch-eye">Topic 02</div>
+  <h2 class="ch-title">The <em>this</em> Keyword</h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p><code>this</code> has three uses in Java:</p>
+    <ol>
+      <li><strong><code>this.field</code></strong> — refers to the current object's field (disambiguates from parameter with same name)</li>
+      <li><strong><code>this(...)</code></strong> — calls another constructor in the SAME class. MUST be the very first statement.</li>
+      <li><strong><code>this</code> alone</strong> — passes the current object as an argument to a method.</li>
+    </ol>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Fall 2025 Q2 — A() calls this(6)</div>
+      <div class="exam-meta"><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>In the tracing question, <code>A()</code> has <code>this(6)</code> as its first line. This delegates to <code>A(int a)</code> first. The chain: <code>new A()</code> → calls <code>this(6)</code> → <code>A(int)</code> runs completely → returns to <code>A()</code> to finish.</p>
+      <div class="callout callout-warn">
+        <div class="callout-label ci">⚠ Critical Rule</div>
+        <p>When <code>A()</code> calls <code>this(6)</code>, the instance initializers (instance block + field inits) run inside <code>A(int)</code>, NOT in <code>A()</code>. They run exactly ONCE, after <code>super()</code> returns in the ultimately-called constructor.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong><code>this()</code> can only be used in constructors,</strong> never in regular methods.</li>
+      <li><strong>Circular constructor calls are a compile error:</strong> If A() calls this(1) and A(int) calls this() — Java detects the loop and refuses to compile.</li>
+      <li><strong><code>this()</code> and <code>super()</code> cannot both appear</strong> in the same constructor. A constructor starts with either one or the other, never both.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 3 -->
+<section class="chapter" id="t03">
+  <div class="ch-eye">Topic 03</div>
+  <h2 class="ch-title"><em>Encapsulation</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>Encapsulation = wrapping fields with <code>private</code> access and exposing controlled access via <code>public</code> getter/setter methods. The fields are <em>hidden</em>; the methods are the <em>interface</em>.</p>
+    <ul>
+      <li><strong>Getter:</strong> <code>public Type getField() { return field; }</code></li>
+      <li><strong>Setter:</strong> <code>public void setField(Type val) { this.field = val; }</code></li>
+      <li><strong>Validation in setters:</strong> Add logic to reject invalid values (e.g., negative age).</li>
+    </ul>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Q3 — Fix PhoneInfo.java (multiple errors)</div>
+      <div class="exam-meta"><span class="exam-badge marks">6 marks</span><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>The original code has 6 errors. Find and fix each one, <strong>without changing access modifiers</strong>.</p>
+
+      <div class="step-box">
+        <div class="step-row"><div class="step-num">Error 1</div><div class="step-content"><strong><code>setCompany(int company)</code> takes int but company is String AND company is final.</strong> Fix: Remove the <code>setCompany</code> method entirely. A <code>final</code> field cannot be reassigned after construction. Since the expected output says "Samsung" (the original value), the call <code>phone.setCompany("Apple")</code> must be removed from main too.</div></div>
+        <div class="step-row"><div class="step-num">Error 2</div><div class="step-content"><strong><code>phone.setChip = "Helio"</code> — this is field assignment syntax, not a method call.</strong> Fix: Add a setter method <code>public void setChip(String chip){ this.chip = chip; }</code> and call it as <code>phone.setChip("Helio");</code> But wait — the expected output shows "Qualcom snapdragon", so the setter must set to the correct value, or setChip should be called with "Qualcom snapdragon".</div></div>
+        <div class="step-row"><div class="step-num">Error 3</div><div class="step-content"><strong><code>phone.imei_no = 19203192</code> — imei_no is private String but assigned an int literal directly from outside the class.</strong> Fix: Add a setter <code>public void setImei_no(String imei){ this.imei_no = imei; }</code> and call <code>phone.setImei_no("54654684");</code></div></div>
+        <div class="step-row"><div class="step-num">Error 4</div><div class="step-content"><strong><code>phone.chip</code> is private — direct access in println fails.</strong> Fix: Expose via getter <code>public String getChip(){ return chip; }</code>, then use <code>phone.getChip()</code> in println.</div></div>
+        <div class="step-row"><div class="step-num">Error 5</div><div class="step-content"><strong><code>phone.getImei_no</code> is used as a field, not a method call.</strong> Fix: Change to <code>phone.getImei_no()</code> (with parentheses). Add the getter: <code>public String getImei_no(){ return imei_no; }</code></div></div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · corrected solution</div></div>
+<pre><span class="kw">class</span> <span class="cl">Phone</span> {
+    <span class="kw">final</span> <span class="ty">String</span> company;
+    <span class="kw">final</span> <span class="ty">int</span> launch_year;
+    <span class="kw">private</span> <span class="ty">String</span> chip;
+    <span class="ty">double</span> price;
+    <span class="kw">private</span> <span class="ty">String</span> imei_no;
+
+    <span class="kw">public</span> <span class="cl">Phone</span>(<span class="ty">String</span> company, <span class="ty">int</span> launch_year, <span class="ty">double</span> price) {
+        <span class="kw">this</span>.company     = company;
+        <span class="kw">this</span>.launch_year = launch_year;
+        <span class="kw">this</span>.price       = price;
+    }
+
+    <span class="cm">// Removed setCompany() — company is final, cannot reassign</span>
+
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">setChip</span>(<span class="ty">String</span> chip) { <span class="kw">this</span>.chip = chip; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getChip</span>()          { <span class="kw">return</span> chip; }
+
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">setImei_no</span>(<span class="ty">String</span> imei) { <span class="kw">this</span>.imei_no = imei; }
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getImei_no</span>()          { <span class="kw">return</span> imei_no; }
+}
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cl">PhoneInfo</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="ty">void</span> <span class="fn">main</span>(<span class="ty">String</span>[] args) {
+        <span class="cl">Phone</span> phone = <span class="kw">new</span> <span class="cl">Phone</span>(<span class="st">"Samsung"</span>, <span class="nm">2024</span>, <span class="nm">35000</span>);
+        <span class="cm">// phone.setCompany("Apple") REMOVED — final field</span>
+        phone.<span class="fn">setChip</span>(<span class="st">"Qualcom snapdragon"</span>);
+        phone.price = <span class="nm">45000</span>;
+        phone.<span class="fn">setImei_no</span>(<span class="st">"54654684"</span>);
+        <span class="cl">System</span>.out.<span class="fn">println</span>(phone.company + <span class="st">" "</span> + phone.launch_year
+            + <span class="st">" "</span> + phone.<span class="fn">getChip</span>() + <span class="st">" "</span> + phone.price
+            + <span class="st">" "</span> + phone.<span class="fn">getImei_no</span>());
+    }
+}</pre>
+      </div>
+      <div class="output-label">Expected Output</div>
+      <div class="output-box">Samsung 2024 Qualcom snapdragon 45000.0 54654684</div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Q4(a) — Fix FlightBooking.java (Spring 2025)</div>
+      <div class="exam-meta"><span class="exam-badge marks">5 marks</span><span class="exam-badge term">Spring 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Main directly accesses private fields <code>confirm</code> and <code>seatNumber</code> — compile errors. Fix by adding getters/setters, keeping access modifiers unchanged.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="kw">public class</span> <span class="cl">FlightBooking</span> {
+    <span class="kw">private</span> <span class="ty">String</span> passengerName;
+    <span class="kw">private</span> <span class="ty">int</span> seatNumber;
+    <span class="kw">private</span> <span class="ty">boolean</span> confirm = <span class="kw">false</span>;
+
+    <span class="kw">public</span> <span class="cl">FlightBooking</span>(<span class="ty">String</span> passengerName, <span class="ty">int</span> seatNumber) {
+        <span class="kw">this</span>.passengerName = passengerName;
+        <span class="kw">this</span>.seatNumber    = seatNumber;
+    }
+
+    <span class="cm">// Getters &amp; Setters</span>
+    <span class="kw">public</span> <span class="ty">boolean</span> <span class="fn">isConfirm</span>()        { <span class="kw">return</span> confirm; }
+    <span class="kw">public</span> <span class="ty">void</span>    <span class="fn">setConfirm</span>(<span class="ty">boolean</span> c)  { <span class="kw">this</span>.confirm = c; }
+    <span class="kw">public</span> <span class="ty">int</span>     <span class="fn">getSeatNumber</span>()      { <span class="kw">return</span> seatNumber; }
+    <span class="kw">public</span> <span class="ty">void</span>    <span class="fn">setSeatNumber</span>(<span class="ty">int</span> s) { <span class="kw">this</span>.seatNumber = s; }
+}
+
+<span class="kw">class</span> <span class="cl">FTest</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="ty">void</span> <span class="fn">main</span>(<span class="ty">String</span>[] args) {
+        <span class="cl">FlightBooking</span> f1 = <span class="kw">new</span> <span class="cl">FlightBooking</span>(<span class="st">"John"</span>, <span class="nm">12</span>);
+        <span class="cl">FlightBooking</span> f2 = <span class="kw">new</span> <span class="cl">FlightBooking</span>(<span class="st">"Maria"</span>, <span class="nm">3</span>);
+        <span class="kw">if</span> (!f1.<span class="fn">isConfirm</span>()) {
+            f1.<span class="fn">setConfirm</span>(<span class="kw">true</span>);
+            f1.<span class="fn">setSeatNumber</span>(<span class="nm">32</span>);
+        }
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"seat number of Maria: "</span> + f2.<span class="fn">getSeatNumber</span>());
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"seat number of John: "</span>  + f1.<span class="fn">getSeatNumber</span>());
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Assigning to a final field after construction:</strong> <code>final</code> fields can ONLY be set in the constructor or at declaration. Any setter that does <code>this.company = company</code> on a <code>final</code> field will NOT compile.</li>
+      <li><strong>Calling a method without parentheses:</strong> <code>phone.getImei_no</code> is wrong; <code>phone.getImei_no()</code> is correct. Examiners often test this exact error.</li>
+      <li><strong>Setter parameter type must match field type:</strong> <code>setCompany(int company)</code> accepting int but field is String — a type mismatch error.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 4 -->
+<section class="chapter" id="t04">
+  <div class="ch-eye">Topic 04</div>
+  <h2 class="ch-title">Static vs <em>Non-static</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <ul>
+      <li><strong>Static members</strong> belong to the <em>class</em> — shared across ALL objects. Accessed via <code>ClassName.field</code>.</li>
+      <li><strong>Non-static (instance) members</strong> belong to each individual object. Accessed via <code>objectName.field</code>.</li>
+      <li><strong>Static methods</strong> cannot access instance fields/methods directly — they have no <code>this</code>.</li>
+      <li><strong>Static fields</strong> are initialized once when the class is first loaded.</li>
+    </ul>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Fall 2025 Q2 — Tracking static cnt across A objects</div>
+      <div class="exam-meta"><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>In the tracing question, <code>A.cnt</code> is static. Every <code>cnt++</code> affects ALL objects. After <code>new A()</code> creates a1, <code>A.cnt = 11</code>. When <code>new A(5)</code> creates a2, <code>cnt++</code> again → <code>A.cnt = 12</code>. Both <code>a1.display()</code> and <code>a2.display()</code> show the CURRENT value of cnt, not what it was when they were created.</p>
+      <table class="trace-table">
+        <thead><tr><th>Event</th><th>A.cnt</th><th>B.cnt</th></tr></thead>
+        <tbody>
+          <tr><td>A static block loads</td><td>10</td><td>—</td></tr>
+          <tr><td>new A() → this(6) → A(int)</td><td>11</td><td>—</td></tr>
+          <tr><td>a1.display()</td><td>11 (printed)</td><td>—</td></tr>
+          <tr><td>new A(5) → A(int)</td><td>12</td><td>—</td></tr>
+          <tr><td>a2.display()</td><td>12 (printed)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Accessing static field via instance reference:</strong> <code>a1.cnt</code> technically works but is misleading — all instances share the same static field. Prefer <code>A.cnt</code>.</li>
+      <li><strong>Static method calling instance method:</strong> <code>static void foo() { display(); }</code> is a compile error unless <code>display()</code> is also static.</li>
+      <li><strong>Each class has its own static fields:</strong> <code>A.cnt</code> and <code>B.cnt</code> are completely separate. Changing one does NOT affect the other.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 5 -->
+<section class="chapter" id="t05">
+  <div class="ch-eye">Topic 05</div>
+  <h2 class="ch-title">Constructor <em>Overloading</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>A class can have multiple constructors with the same name but different parameter lists (different types or number of params). Java picks the right one based on the arguments at the call site.</p>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Spring 2025 Q1(b) — Implement Shape Constructors</div>
+      <div class="exam-meta"><span class="exam-badge marks">5 marks</span><span class="exam-badge term">Spring 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Implement 4 constructors for <code>Shape</code>: no-arg (defaults to 10), two-arg (width, height), three-arg, and copy constructor.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="kw">class</span> <span class="cl">Shape</span> {
+    <span class="ty">int</span> length, width, height;
+
+    <span class="cm">// 1. No-arg: default all to 10</span>
+    <span class="cl">Shape</span>() {
+        <span class="kw">this</span>(<span class="nm">10</span>, <span class="nm">10</span>, <span class="nm">10</span>);   <span class="cm">// reuse the 3-arg constructor</span>
+    }
+
+    <span class="cm">// 2. Two-arg: width, height; length = 0</span>
+    <span class="cl">Shape</span>(<span class="ty">int</span> width, <span class="ty">int</span> height) {
+        <span class="kw">this</span>(width, height, <span class="nm">0</span>);
+    }
+
+    <span class="cm">// 3. Three-arg: all values explicit</span>
+    <span class="cl">Shape</span>(<span class="ty">int</span> width, <span class="ty">int</span> height, <span class="ty">int</span> length) {
+        <span class="kw">this</span>.width  = width;
+        <span class="kw">this</span>.height = height;
+        <span class="kw">this</span>.length = length;
+    }
+
+    <span class="cm">// 4. Copy constructor: copy another Shape's values</span>
+    <span class="cl">Shape</span>(<span class="cl">Shape</span> other) {
+        <span class="kw">this</span>(other.width, other.height, other.length);
+    }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Overloading vs Overriding confusion:</strong> Overloading = same class, same name, different parameters. Overriding = child class, same name AND same parameters.</li>
+      <li><strong>Return type alone does NOT make an overload valid:</strong> Two methods with the same name and same params but different return types is a compile error, not an overload.</li>
+      <li><strong>Copy constructor must take the same class type as parameter,</strong> e.g., <code>Shape(Shape other)</code> — not <code>Shape(Object other)</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 6 -->
+<section class="chapter" id="t06">
+  <div class="ch-eye">Topic 06</div>
+  <h2 class="ch-title">Inheritance &amp; <em>super</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>Inheritance allows a child class to acquire all non-private members of a parent class using <code>extends</code>. <code>super</code> is the reference to the parent portion of the object:</p>
+    <ul>
+      <li><strong><code>super()</code></strong> — calls the parent constructor. Must be first line of child constructor.</li>
+      <li><strong><code>super.method()</code></strong> — calls the parent's version of an overridden method.</li>
+      <li><strong><code>super.field</code></strong> — accesses an inherited field (rarely needed, prefer methods).</li>
+    </ul>
+    <p>If no explicit <code>super()</code> is written, Java inserts an implicit <code>super()</code> (no-arg) automatically. If the parent has no no-arg constructor, this becomes a compile error.</p>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Fall 2025 Q4 — Product → Toiletries → Shampoo / Soap</div>
+      <div class="exam-meta"><span class="exam-badge marks">7 marks</span><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>The class diagram: <code>Product</code> (name, code, price, getCode(), show()) → <code>Toiletries</code> (expiry_date) → <code>Shampoo</code> (hair_type) and <code>Soap</code> (liquid). The expected output from creating a Shampoo shows all fields. <code>getCode()</code> is declared <code>public final int</code>.</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · full solution</div></div>
+<pre><span class="kw">class</span> <span class="cl">Product</span> {
+    <span class="kw">private</span> <span class="ty">String</span> name;
+    <span class="kw">private</span> <span class="ty">int</span>    code;
+    <span class="kw">private</span> <span class="ty">Double</span> price;
+
+    <span class="kw">public</span> <span class="cl">Product</span>(<span class="ty">String</span> name, <span class="ty">Double</span> price, <span class="ty">int</span> code) {
+        <span class="kw">this</span>.name  = name;
+        <span class="kw">this</span>.price = price;
+        <span class="kw">this</span>.code  = code;
+    }
+
+    <span class="kw">public final int</span> <span class="fn">getCode</span>() { <span class="kw">return</span> code; }
+
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">show</span>() {
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Name: "</span> + name + <span class="st">" Price: "</span> + price);
+    }
+}
+
+<span class="kw">class</span> <span class="cl">Toiletries</span> <span class="kw">extends</span> <span class="cl">Product</span> {
+    <span class="kw">private</span> <span class="ty">String</span> expiry_date;
+
+    <span class="kw">public</span> <span class="cl">Toiletries</span>(<span class="ty">String</span> name, <span class="ty">Double</span> price, <span class="ty">int</span> code,
+                        <span class="ty">String</span> expiry_date) {
+        <span class="kw">super</span>(name, price, code);   <span class="cm">// must be first line</span>
+        <span class="kw">this</span>.expiry_date = expiry_date;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">show</span>() {
+        <span class="kw">super</span>.<span class="fn">show</span>();   <span class="cm">// prints Name + Price</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Expiry Date "</span> + expiry_date);
+    }
+}
+
+<span class="kw">class</span> <span class="cl">Shampoo</span> <span class="kw">extends</span> <span class="cl">Toiletries</span> {
+    <span class="kw">private</span> <span class="ty">String</span> hair_type;
+
+    <span class="kw">public</span> <span class="cl">Shampoo</span>(<span class="ty">String</span> name, <span class="ty">Double</span> price, <span class="ty">int</span> code,
+                    <span class="ty">String</span> expiry_date, <span class="ty">String</span> hair_type) {
+        <span class="kw">super</span>(name, price, code, expiry_date);
+        <span class="kw">this</span>.hair_type = hair_type;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">show</span>() {
+        <span class="kw">super</span>.<span class="fn">show</span>();   <span class="cm">// prints Name, Price, Expiry Date</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Hair Type: "</span> + hair_type);
+    }
+}
+
+<span class="kw">class</span> <span class="cl">Soap</span> <span class="kw">extends</span> <span class="cl">Toiletries</span> {
+    <span class="kw">private</span> <span class="ty">boolean</span> liquid;
+
+    <span class="kw">public</span> <span class="cl">Soap</span>(<span class="ty">String</span> name, <span class="ty">Double</span> price, <span class="ty">int</span> code,
+                  <span class="ty">String</span> expiry_date, <span class="ty">boolean</span> liquid) {
+        <span class="kw">super</span>(name, price, code, expiry_date);
+        <span class="kw">this</span>.liquid = liquid;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">show</span>() {
+        <span class="kw">super</span>.<span class="fn">show</span>();
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Liquid: "</span> + liquid);
+    }
+}
+
+<span class="cm">// From the expected output + main code:</span>
+<span class="cm">// Shampoo s = new Shampoo("Sunsilk", 600.0, 123, "10/10/25", "Dry");</span>
+<span class="cm">// s.show();  → Name: Sunsilk Price: 600.0 / Expiry Date 10/10/25 / Hair Type: Dry</span>
+<span class="cm">// System.out.println("Code: " + s.getCode());  → Code: 123</span></pre>
+      </div>
+      <div class="output-label">Expected Output</div>
+      <div class="output-box">Name: Sunsilk Price: 600.0
+Expiry Date 10/10/25
+Hair Type: Dry
+Code: 123</div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Spring 2025 Q3 — Fix Vehicle / Bus / Cycle</div>
+      <div class="exam-meta"><span class="exam-badge marks">6 marks</span><span class="exam-badge term">Spring 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Two errors: (1) Bus overrides <code>move()</code> which is <code>final</code> in Vehicle — remove the Bus.move() method. (2) Main calls <code>bus.needFuel()</code> and <code>cycle.pedal()</code> on Vehicle references — compile error. Fix by casting.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · corrected</div></div>
+<pre><span class="kw">class</span> <span class="cl">Bus</span> <span class="kw">extends</span> <span class="cl">Vehicle</span> {
+    <span class="cm">// REMOVED: void move() — cannot override final method</span>
+    <span class="ty">void</span> <span class="fn">needFuel</span>() { <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Bus needs fuel"</span>); }
+    <span class="ty">void</span> <span class="fn">start</span>()   { <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Bus is starting"</span>); }
+}
+
+<span class="kw">class</span> <span class="cl">VehicleTest</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="ty">void</span> <span class="fn">main</span>(<span class="ty">String</span>[] args) {
+        <span class="cl">Vehicle</span> bus = <span class="kw">new</span> <span class="cl">Bus</span>();
+        bus.<span class="fn">start</span>();
+        ((<span class="cl">Bus</span>) bus).<span class="fn">needFuel</span>();  <span class="cm">// cast to access Bus-specific method</span>
+
+        <span class="cl">Vehicle</span> cycle = <span class="kw">new</span> <span class="cl">Cycle</span>();
+        cycle.<span class="fn">move</span>();
+        ((<span class="cl">Cycle</span>) cycle).<span class="fn">pedal</span>(); <span class="cm">// cast to access Cycle-specific method</span>
+    }
+}</pre>
+      </div>
+      <div class="output-label">Corrected Output</div>
+      <div class="output-box">Bus is starting
+Bus needs fuel
+Vehicle is moving
+Pedal the cycle</div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Forgetting <code>super()</code> when parent has no default constructor:</strong> If <code>Product</code> only has a 3-arg constructor, writing <code>class Toiletries extends Product</code> without an explicit <code>super(name, price, code)</code> call causes a compile error.</li>
+      <li><strong>Overriding a <code>final</code> method:</strong> Java will refuse to compile. Remove the overriding method from the child class.</li>
+      <li><strong>Calling child-specific methods on a parent reference:</strong> <code>Vehicle v = new Bus(); v.needFuel()</code> — compile error. The compiler sees a <code>Vehicle</code> reference, which has no <code>needFuel()</code>. Cast first.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 7 -->
+<section class="chapter" id="t07">
+  <div class="ch-eye">Topic 07</div>
+  <h2 class="ch-title">Method <em>Overriding</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>A child class can provide a new implementation for a method it inherited from a parent. Rules:</p>
+    <ul>
+      <li>Same method name, same parameter list, same (or covariant) return type.</li>
+      <li>The overriding method cannot be <em>less</em> accessible than the original (can be more accessible).</li>
+      <li>Use <code>@Override</code> annotation — the compiler will catch if you accidentally misspell the method name.</li>
+      <li><code>final</code> methods cannot be overridden.</li>
+      <li>Dynamic dispatch: which version runs is decided at <strong>runtime</strong> by the actual object type, not the reference type.</li>
+    </ul>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Summer 2025 Q4 — Add overloaded print() to support copies</div>
+      <div class="exam-meta"><span class="exam-badge marks">6 marks</span><span class="exam-badge term">Summer 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Add <code>print(String doc, int copies)</code> to <code>Printer</code> (without changing existing method). Override <code>print(String doc)</code> in <code>ColorPrinter</code> to also print the color mode.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="kw">class</span> <span class="cl">Printer</span> {
+    <span class="kw">private</span> <span class="ty">String</span> brand;
+
+    <span class="kw">public</span> <span class="cl">Printer</span>(<span class="ty">String</span> brand) { <span class="kw">this</span>.brand = brand; }
+
+    <span class="cm">/// this method cannot be changed</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">print</span>(<span class="ty">String</span> doc) {
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Printing document: "</span> + doc);
+    }
+
+    <span class="cm">// Add: overloaded method with copy count</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">print</span>(<span class="ty">String</span> doc, <span class="ty">int</span> copies) {
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Printing "</span> + copies + <span class="st">" copies of the document: "</span> + doc);
+        <span class="kw">for</span> (<span class="ty">int</span> i = <span class="nm">1</span>; i &lt;= copies; i++) {
+            <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Printing copy "</span> + i);
+        }
+    }
+}
+
+<span class="kw">public</span> <span class="kw">class</span> <span class="cl">ColorPrinter</span> <span class="kw">extends</span> <span class="cl">Printer</span> {
+    <span class="kw">private</span> <span class="ty">String</span> color;
+
+    <span class="kw">public</span> <span class="cl">ColorPrinter</span>(<span class="ty">String</span> brand, <span class="ty">String</span> color) {
+        <span class="kw">super</span>(brand);
+        <span class="kw">this</span>.color = color;
+    }
+
+    <span class="an">@Override</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">print</span>(<span class="ty">String</span> doc) {
+        <span class="kw">super</span>.<span class="fn">print</span>(doc);                       <span class="cm">// prints "Printing document: ..."</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(color + <span class="st">" Color mode enabled"</span>);
+    }
+}</pre>
+      </div>
+      <div class="output-label">Expected Output</div>
+      <div class="output-box">Printing 3 copies of the document: Assignment.pdf
+Printing copy 1
+Printing copy 2
+Printing copy 3
+Printing document: Report.pdf
+Red Color mode enabled</div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Fall 2025 Q5(b) — Add overloaded summon() to UpperMoon</div>
+      <div class="exam-meta"><span class="exam-badge marks">3 marks</span><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Need to handle two new calls: <code>demon[2].summon("Gyomei")</code> and <code>demon[2].summon(demon[3], "Gyomei")</code>. Add two overloaded <code>summon</code> methods to <code>UpperMoon</code>.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · addition to UpperMoon</div></div>
+<pre><span class="cm">// Add inside UpperMoon class:</span>
+<span class="kw">public</span> <span class="ty">void</span> <span class="fn">summon</span>(<span class="ty">String</span> opponent) {
+    <span class="cm">// "Muzan summoned Akaza to beat Gyomei"</span>
+    <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Muzan summoned "</span> + name + <span class="st">" to beat "</span> + opponent);
+}
+
+<span class="kw">public</span> <span class="ty">void</span> <span class="fn">summon</span>(<span class="cl">Demon</span> replacement, <span class="ty">String</span> opponent) {
+    <span class="cm">// "Akaza was replaced by Kokushibo to beat Gyomei"</span>
+    <span class="cl">System</span>.out.<span class="fn">println</span>(name + <span class="st">" was replaced by "</span>
+        + replacement.name + <span class="st">" to beat "</span> + opponent);
+}</pre>
+      </div>
+      <div class="callout callout-info">
+        <div class="callout-label ci">📌 Key Note</div>
+        <p><code>demon[2]</code> has reference type <code>Demon</code>. The new <code>summon(String)</code> method must be added in <code>UpperMoon</code> but since the reference is <code>Demon</code>, Java will only allow this call if <code>Demon</code> also has this method — OR if you cast. Since the question says to modify only UpperMoon, the intended solution implies the method signature is discovered via the reference type, so either add the method to Demon as well, or the question expects you to call it via <code>((UpperMoon)demon[2]).summon("Gyomei")</code>. Either interpretation is acceptable on the exam.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Overloading ≠ Overriding:</strong> Changing just the parameter list is overloading. Keeping the same signature in a child class is overriding. These are fundamentally different mechanisms.</li>
+      <li><strong>Return type must match (or be covariant):</strong> Changing only the return type in a child class does NOT make it an override — it's a compile error.</li>
+      <li><strong><code>final void display()</code> in FirstClass (Summer 2025):</strong> This means no subclass can override <code>display()</code>. The <code>final</code> keyword on a method prevents overriding, not just field reassignment.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 8 -->
+<section class="chapter" id="t08">
+  <div class="ch-eye">Topic 08</div>
+  <h2 class="ch-title">Parent Reference, <em>Child Object</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>Java allows storing a child object in a parent-type variable. This is called <strong>upcasting</strong> and is implicit (automatic).</p>
+    <ul>
+      <li><strong>Compile time:</strong> The compiler only knows the <em>reference type</em> (the left side). It allows only methods/fields visible in that type.</li>
+      <li><strong>Runtime:</strong> The JVM looks at the <em>actual object type</em> (the right side after <code>new</code>) to decide which overridden method to call. This is <strong>dynamic dispatch</strong> / <strong>polymorphism</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Summer 2025 Q5(a) — 7 println statements analysis</div>
+      <div class="exam-meta"><span class="exam-badge marks">3 marks</span><span class="exam-badge term">Summer 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java</div></div>
+<pre><span class="cl">Shape</span>    godel  = <span class="kw">new</span> <span class="cl">Shape</span>();           <span class="cm">// actual: Shape</span>
+<span class="cl">Shape</span>    escher = <span class="kw">new</span> <span class="cl">Rectangle</span>(<span class="nm">2</span>, <span class="nm">3</span>);   <span class="cm">// actual: Rectangle</span>
+<span class="cl">Rectangle</span> bach  = <span class="kw">new</span> <span class="cl">Square</span>(<span class="nm">4</span>);        <span class="cm">// actual: Square</span></pre>
+      </div>
+
+      <table class="trace-table">
+        <thead>
+          <tr><th>#</th><th>Statement</th><th>Output / Error</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr class="trace-hl"><td>0</td><td>godel.nonExistingMethod()</td><td>COMPILE ERROR</td><td>Shape has no nonExistingMethod()</td></tr>
+          <tr><td>1</td><td>godel.getClassName()</td><td>"Shape"</td><td>godel is Shape; Shape.getClassName() returns this.className = "Shape"</td></tr>
+          <tr><td>2</td><td>escher.getClassName()</td><td>"Rectangle"</td><td>Actual object is Rectangle; Rectangle sets className="Rectangle" in constructor; dynamic dispatch calls Shape.getClassName() which returns this.className = "Rectangle"</td></tr>
+          <tr><td>3</td><td>bach.getClassName()</td><td>"Square"</td><td>Actual is Square; Square @Override getClassName() returns "Square"</td></tr>
+          <tr><td>4</td><td>((Shape)escher).getClassName()</td><td>"Rectangle"</td><td>Cast to Shape doesn't change actual object; dynamic dispatch still uses Rectangle's className</td></tr>
+          <tr class="trace-hl"><td>5</td><td>((Square)escher).getClassName()</td><td>RUNTIME ERROR</td><td>ClassCastException — escher is actually a Rectangle, not a Square</td></tr>
+          <tr><td>6</td><td>((Square)bach).getClassName()</td><td>"Square"</td><td>bach IS a Square — cast succeeds; returns "Square"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Fall 2025 Q5(a) — for-each with Demon array</div>
+      <div class="exam-meta"><span class="exam-badge marks">3 marks</span><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>The array stores <code>Demon</code> references but holds different object types. Dynamic dispatch picks the right <code>summon()</code>:</p>
+
+      <table class="trace-table">
+        <thead><tr><th>demon[i]</th><th>Actual Type</th><th>category</th><th>rank</th><th>summon() output</th></tr></thead>
+        <tbody>
+          <tr><td>demon[0]</td><td>Demon("Slasher")</td><td>"Demon"</td><td>0 (default)</td><td>Muzan summoned Demon 0</td></tr>
+          <tr><td>demon[1]</td><td>LowerMoon("Rui",5)</td><td>"Lower"</td><td>5</td><td>Muzan summoned Lower 5</td></tr>
+          <tr><td>demon[2]</td><td>UpperMoon("Akaza",3)</td><td>"Upper"</td><td>3</td><td>Muzan summoned Upper 3<br>twanggg</td></tr>
+          <tr><td>demon[3]</td><td>UpperMoon("Kokushibo",1)</td><td>"Upper"</td><td>1</td><td>Muzan summoned Upper 1<br>twanggg</td></tr>
+        </tbody>
+      </table>
+      <div class="output-label">For-each output</div>
+      <div class="output-box">Muzan summoned Demon 0
+Muzan summoned Lower 5
+Muzan summoned Upper 3
+twanggg
+Muzan summoned Upper 1
+twanggg</div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Compiler checks reference type, runtime uses actual type:</strong> Always apply this two-step check when tracing output. If a method doesn't exist in the reference type → compile error. If it exists in the reference type but is overridden → runtime uses actual type.</li>
+      <li><strong>Non-overridden method with inherited field:</strong> In Q5, <code>Shape.getClassName()</code> returns <code>this.className</code>. Rectangle sets <code>this.className = "Rectangle"</code> in its constructor. So even though Rectangle doesn't override <code>getClassName()</code>, the output is "Rectangle" because the FIELD was changed. This is a common trick question.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 9 -->
+<section class="chapter" id="t09">
+  <div class="ch-eye">Topic 09</div>
+  <h2 class="ch-title"><em>instanceof</em> &amp; Casting</h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <ul>
+      <li><strong>Upcasting</strong> (child → parent): implicit, always safe.</li>
+      <li><strong>Downcasting</strong> (parent → child): explicit with <code>(ChildType)</code>, can throw <code>ClassCastException</code> at runtime if wrong.</li>
+      <li><strong><code>instanceof</code></strong>: checks the actual object type at runtime. Use BEFORE downcasting to be safe.</li>
+    </ul>
+    <div class="code-block">
+      <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · safe downcast pattern</div></div>
+<pre><span class="kw">if</span> (obj <span class="kw">instanceof</span> <span class="cl">Square</span>) {
+    <span class="cl">Square</span> sq = (<span class="cl">Square</span>) obj;  <span class="cm">// safe now</span>
+    <span class="cm">// use sq...</span>
+}</pre>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Summer 2025 Q5(b) — printTotalArea with instanceof</div>
+      <div class="exam-meta"><span class="exam-badge marks">3 marks</span><span class="exam-badge term">Summer 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Iterate over <code>Shape[]</code>, skip pure Shape objects, sum areas of Rectangle and Square. Only <code>Rectangle</code> has <code>getArea()</code> (Square inherits it).</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="kw">static</span> <span class="ty">void</span> <span class="fn">printTotalArea</span>(<span class="cl">Shape</span>[] shapes) {
+    <span class="ty">double</span> totalArea = <span class="nm">0</span>;
+    <span class="kw">for</span> (<span class="cl">Shape</span> s : shapes) {
+        <span class="kw">if</span> (s <span class="kw">instanceof</span> <span class="cl">Rectangle</span>) {     <span class="cm">// catches both Rectangle and Square</span>
+            totalArea += ((<span class="cl">Rectangle</span>) s).<span class="fn">getArea</span>();
+        }
+        <span class="cm">// pure Shape objects are skipped</span>
+    }
+    <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Total Area is: "</span> + totalArea);
+}
+
+<span class="cm">// godel (Shape): skipped</span>
+<span class="cm">// escher (Rectangle 2×3): area = 6.0</span>
+<span class="cm">// bach (Square side=4): area = 16.0</span>
+<span class="cm">// Total: 22.0</span></pre>
+      </div>
+      <div class="output-label">Output</div>
+      <div class="output-box">Total Area is: 22.0</div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong><code>instanceof</code> is inclusive:</strong> A <code>Square</code> IS a <code>Rectangle</code> (via inheritance), so <code>squareObj instanceof Rectangle</code> is <strong>true</strong>. This is why the printTotalArea loop catches both.</li>
+      <li><strong>Casting without instanceof check:</strong> <code>((Square)escher).getArea()</code> — escher is a Rectangle, not a Square. This compiles but throws <code>ClassCastException</code> at runtime. Always use instanceof before downcasting to a specific subtype.</li>
+      <li><strong>Compile-time vs runtime cast errors:</strong> <code>((String)integerObject)</code> — if types are completely unrelated in the class hierarchy, the compiler itself catches this as an error. But sibling classes (e.g., Square and Soap both extend different parents) — the compiler may allow the cast but runtime will throw.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 10 -->
+<section class="chapter" id="t10">
+  <div class="ch-eye">Topic 10 — HIGHEST PRIORITY</div>
+  <h2 class="ch-title">Execution <em>Order</em></h2>
+
+  <div class="callout callout-danger">
+    <div class="callout-label ci">🔴 Exam Alert</div>
+    <p>This is the most tested topic — worth 6 marks as a standalone output-tracing question in EVERY paper. Memorise the exact order below before anything else.</p>
+  </div>
+
+  <div class="concept-box">
+    <div class="concept-box-title">The Exact Execution Order</div>
+    <ol>
+      <li><strong>Static fields &amp; static blocks</strong> of each class run <em>once</em> when the class is first loaded, in textual order (top to bottom).</li>
+      <li>When <code>new MyClass()</code> is called:
+        <ol type="a">
+          <li>The constructor chain resolves (via <code>super()</code> or <code>this()</code>) until it reaches <code>Object()</code>.</li>
+          <li><strong>Instance fields &amp; instance blocks</strong> run in textual order (after <code>super()</code> completes).</li>
+          <li><strong>The constructor body</strong> runs.</li>
+        </ol>
+      </li>
+      <li>If <code>A()</code> calls <code>this(6)</code>, instance initializers run in <code>A(int)</code>, NOT in <code>A()</code>.</li>
+    </ol>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Fall 2025 Q2 — Complete Trace: class A &amp; B</div>
+      <div class="exam-meta"><span class="exam-badge marks">6 marks</span><span class="exam-badge term">Fall 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <table class="trace-table">
+        <thead><tr><th>Step</th><th>Event</th><th>A.a</th><th>A.cnt</th><th>B.cnt</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>B class loads → static block</td><td>—</td><td>—</td><td>0</td></tr>
+          <tr><td>2</td><td>println("---main---")</td><td>—</td><td>—</td><td>0</td></tr>
+          <tr><td>3</td><td>new B() → B.cnt++ → println("B() - no arg")</td><td>—</td><td>—</td><td>1</td></tr>
+          <tr><td>4</td><td>A class loads: cnt=5, then static block: cnt=10</td><td>—</td><td>10</td><td>1</td></tr>
+          <tr><td>5</td><td>new A() → this(6) → A(int 6) called</td><td>—</td><td>10</td><td>1</td></tr>
+          <tr><td>6</td><td>Instance inits: a=3, instance block: a=9, println("A: instance block")</td><td>9</td><td>10</td><td>1</td></tr>
+          <tr><td>7</td><td>A(int 6) body: a=6, cnt++, println("A(int)")</td><td>6</td><td>11</td><td>1</td></tr>
+          <tr><td>8</td><td>Back in A(): a=6+11=17, println("A(): no-arg")</td><td>17</td><td>11</td><td>1</td></tr>
+          <tr><td>9</td><td>a1.display() → println("A - a=17, cnt=11")</td><td>17</td><td>11</td><td>1</td></tr>
+          <tr><td>10</td><td>b1.show() → println("B - cnt=1")</td><td>—</td><td>—</td><td>1</td></tr>
+          <tr><td>11</td><td>new A(5) → instance init: a=9, println("A: instance block")</td><td>9</td><td>11</td><td>1</td></tr>
+          <tr><td>12</td><td>A(int 5) body: a=5, cnt++, println("A(int)")</td><td>5</td><td>12</td><td>1</td></tr>
+          <tr><td>13</td><td>a2.display() → println("A - a=5, cnt=12")</td><td>5</td><td>12</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <div class="output-label">Final Output</div>
+      <div class="output-box">B: static block
+---main---
+B() - no arg
+A: static block
+A: instance block
+A(int)
+A(): no-arg
+A - a=17, cnt=11
+B - cnt=1
+A: instance block
+A(int)
+A - a=5, cnt=12</div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Spring 2025 Q1(a) — MindGame Trace</div>
+      <div class="exam-meta"><span class="exam-badge marks">4 marks</span><span class="exam-badge term">Spring 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <table class="trace-table">
+        <thead><tr><th>Step</th><th>Event</th><th>a</th><th>b</th><th>c</th><th>d</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Static field init: c=0, d=5</td><td>—</td><td>—</td><td>0</td><td>5</td></tr>
+          <tr><td>2</td><td>Static block: c=c-1=-1, d=d+c=5+(-1)=4</td><td>—</td><td>—</td><td>-1</td><td>4</td></tr>
+          <tr><td>3</td><td>new MindGame() → super() → Object()</td><td>—</td><td>—</td><td>-1</td><td>4</td></tr>
+          <tr><td>4</td><td>Instance field inits: a=0, b=2</td><td>0</td><td>2</td><td>-1</td><td>4</td></tr>
+          <tr><td>5</td><td>Instance block: a=c+1=-1+1=0, b=b+d=2+4=6</td><td>0</td><td>6</td><td>-1</td><td>4</td></tr>
+          <tr><td>6</td><td>Constructor: a=a-1=-1, b=b+5=11, c=c+1=0, d=d-1=3</td><td>-1</td><td>11</td><td>0</td><td>3</td></tr>
+        </tbody>
+      </table>
+      <div class="output-label">Output</div>
+      <div class="output-box">a = -1
+b = 11
+c = 0
+d = 3</div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Summer 2025 Q2 — FirstClass &amp; SecondClass Trace</div>
+      <div class="exam-meta"><span class="exam-badge marks">6 marks</span><span class="exam-badge term">Summer 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <table class="trace-table">
+        <thead><tr><th>Step</th><th>Event</th><th>FC.x</th><th>SC.b</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>FirstClass loads: static x=10, static block 1 &amp; 2</td><td>10</td><td>—</td></tr>
+          <tr><td>2</td><td>println("MAIN: start")</td><td>10</td><td>—</td></tr>
+          <tr><td>3</td><td>new FirstClass() → this(SecondClass.b) → SecondClass loads</td><td>10</td><td>—</td></tr>
+          <tr><td>4</td><td>SC loads: b=0, static block: b=initB()→print "SC: static var b init"→9, print "SC: static block"</td><td>10</td><td>9</td></tr>
+          <tr><td>5</td><td>this(9) → FC(int 9): instance init: a=initA()=2; print "FC: one-arg ctor, a=9"</td><td>10</td><td>9</td></tr>
+          <tr><td>6</td><td>Back in FC(): print "FC: no-arg ctor"</td><td>10</td><td>9</td></tr>
+          <tr><td>7</td><td>new FC(SC.b) = new FC(9): instance init: a=2; print "FC: one-arg ctor, a=9"</td><td>10</td><td>9</td></tr>
+          <tr><td>8</td><td>f1.display(): a=2, x=10 → print "FC: display(), a=2, x=10"</td><td>10</td><td>9</td></tr>
+          <tr><td>9</td><td>SecondClass.display(): b=9 → print "SC: display(), b=9"</td><td>10</td><td>9</td></tr>
+          <tr><td>10</td><td>new SecondClass(): instance init: y=7, instance block print "SC: instance block"; constructor: b=8, print "SC: no-arg ctor"</td><td>10</td><td>8</td></tr>
+          <tr><td>11</td><td>s.display() (static method): b=8 → print "SC: display(), b=8"</td><td>10</td><td>8</td></tr>
+          <tr><td>12</td><td>println("MAIN: end")</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="output-label">Final Output</div>
+      <div class="output-box">FirstClass: static block
+FirstClass: static block again
+MAIN: start
+SecondClass: static var b init
+SecondClass: static block
+FirstClass: one-arg ctor, a=9
+FirstClass: no-arg ctor
+FirstClass: one-arg ctor, a=9
+FirstClass: display(), a=2, x=10
+SecondClass: display(), b=9
+SecondClass: instance block
+SecondClass: no-arg ctor
+SecondClass: display(), b=8
+MAIN: end</div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls — The Most Tested Traps</div>
+    <ul>
+      <li><strong>Static blocks run ONCE per class load, not per object creation.</strong> If you create 3 objects of class A, the static block runs only when A is first loaded — not 3 times.</li>
+      <li><strong>Instance block runs for EVERY object created,</strong> not just the first one. Each <code>new A()</code> or <code>new A(5)</code> triggers the instance block anew.</li>
+      <li><strong>When A() calls this(6), instance inits run in A(int), not in A().</strong> Do not double-count instance initializers.</li>
+      <li><strong>Field initialization order:</strong> <code>int a = 3;</code> is an instance field initializer. The textual ordering between it and any instance block matters. In the A class, <code>int a = 3</code> comes before the instance block <code>{ a = 9; }</code>, so a is 3 briefly, then immediately set to 9 by the instance block.</li>
+      <li><strong>Class loading order:</strong> The class that contains <code>main()</code> is loaded first. Other classes load lazily — only when first referenced.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 11 -->
+<section class="chapter" id="t11">
+  <div class="ch-eye">Topic 11</div>
+  <h2 class="ch-title">Reference Copy vs <em>New Object</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Core Concept</div>
+    <p>Objects in Java are accessed via <strong>references</strong> (like pointers). Two key facts:</p>
+    <ul>
+      <li><strong>Reference copy (<code>b2 = b1</code>):</strong> Both variables point to the <em>same object in memory</em>. Changing the object via one reference affects the other. But assigning <code>b1 = null</code> only makes b1 point nowhere — b2 still points to the original object.</li>
+      <li><strong>New object (<code>new Box()</code>):</strong> Creates an entirely new, independent object.</li>
+    </ul>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Spring 2025 Q4(b) — Box reference &amp; null</div>
+      <div class="exam-meta"><span class="exam-badge marks">4 marks</span><span class="exam-badge term">Spring 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java</div></div>
+<pre><span class="cl">Box</span> b1 = <span class="kw">new</span> <span class="cl">Box</span>();    <span class="cm">// b1 → Object@100</span>
+b1.width = <span class="nm">1</span>;
+b1.height = <span class="nm">2</span>;
+b1.depth = <span class="nm">3</span>;
+<span class="cl">Box</span> b2 = b1;            <span class="cm">// b2 → same Object@100 (reference copy!)</span>
+b1 = <span class="kw">null</span>;             <span class="cm">// b1 now points to nothing — Object@100 unchanged</span>
+b2.<span class="fn">print</span>();           <span class="cm">// b2 still points to Object@100, prints fields</span></pre>
+      </div>
+      <div class="output-label">Output</div>
+      <div class="output-box">1.0
+2.0
+3.0</div>
+      <div class="callout callout-info">
+        <div class="callout-label ci">📌 Why This Works</div>
+        <p>Setting <code>b1 = null</code> makes b1 give up its reference, but it does NOT delete the object. The object at memory address 100 still exists because <code>b2</code> is still referencing it. Java's garbage collector only destroys an object when ZERO references point to it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Summer 2025 Q1(c) — Seat reference &amp; alias update</div>
+      <div class="exam-meta"><span class="exam-badge marks">2 marks</span><span class="exam-badge term">Summer 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Create a reference <code>temp</code> that points to <code>hall[1][2]</code>, update its tag to "VIP", then print <code>hall[1][2]</code>.</p>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · solution</div></div>
+<pre><span class="cl">Seat</span> temp = hall[<span class="nm">1</span>][<span class="nm">2</span>];   <span class="cm">// temp and hall[1][2] → same object</span>
+temp.<span class="fn">setTag</span>(<span class="st">"VIP"</span>);       <span class="cm">// changes the object that hall[1][2] also points to</span>
+<span class="cl">System</span>.out.<span class="fn">println</span>(hall[<span class="nm">1</span>][<span class="nm">2</span>]); <span class="cm">// prints R1-S2(VIP)</span></pre>
+      </div>
+      <div class="output-label">Output</div>
+      <div class="output-box">R1-S2(VIP)</div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong>Confusing reference assignment with object copy:</strong> <code>Box b2 = b1</code> does NOT create a new Box. It creates a second variable pointing to the same Box. Use a copy constructor for a real copy: <code>Box b2 = new Box(b1)</code>.</li>
+      <li><strong><code>b1 = null</code> does not null the object:</strong> It only removes b1's pointer to the object. Any other references to that object still work.</li>
+      <li><strong>Primitive types behave differently:</strong> <code>int x = y</code> copies the VALUE, not a reference. This rule only applies to objects (non-primitive types).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TOPIC 12 -->
+<section class="chapter" id="t12">
+  <div class="ch-eye">Topic 12</div>
+  <h2 class="ch-title">Access <em>Modifiers</em></h2>
+
+  <div class="concept-box">
+    <div class="concept-box-title">Access Modifier Summary</div>
+    <table class="trace-table">
+      <thead><tr><th>Modifier</th><th>Same Class</th><th>Same Package</th><th>Subclass (diff pkg)</th><th>Anywhere</th></tr></thead>
+      <tbody>
+        <tr><td><code>private</code></td><td>✅</td><td>❌</td><td>❌</td><td>❌</td></tr>
+        <tr><td>(default / package)</td><td>✅</td><td>✅</td><td>❌</td><td>❌</td></tr>
+        <tr><td><code>protected</code></td><td>✅</td><td>✅</td><td>✅</td><td>❌</td></tr>
+        <tr><td><code>public</code></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exam-card">
+    <div class="exam-card-head">
+      <div class="exam-card-title">Summer 2025 Q3 — Fix Person / Student / GraduateStudent</div>
+      <div class="exam-meta"><span class="exam-badge marks">6 marks</span><span class="exam-badge term">Summer 2025</span></div>
+    </div>
+    <div class="exam-card-body">
+      <p>Issues in original code: <code>age</code> is private in Person but <code>graduateStudent.age = 25</code> sets it directly; <code>studentId</code> is private but <code>graduateStudent.studentId</code> is accessed directly. Fix each:</p>
+
+      <div class="code-block">
+        <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · full corrected solution</div></div>
+<pre><span class="kw">class</span> <span class="cl">Person</span> {
+    <span class="kw">protected</span> <span class="ty">String</span> name;   <span class="cm">// changed private→protected so subclasses can inherit</span>
+    <span class="kw">private</span> <span class="ty">int</span> age;           <span class="cm">// cannot change (per question)</span>
+
+    <span class="kw">public</span> <span class="cl">Person</span>(<span class="ty">String</span> name, <span class="ty">int</span> age) {
+        <span class="kw">this</span>.name = name;
+        <span class="fn">setAge</span>(age);
+    }
+
+    <span class="kw">public</span> <span class="ty">int</span>  <span class="fn">getAge</span>()      { <span class="kw">return</span> age; }
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">setAge</span>(<span class="ty">int</span> age) {
+        <span class="kw">if</span> (age &gt;= <span class="nm">0</span>) <span class="kw">this</span>.age = age;  <span class="cm">// validation: no negative age</span>
+    }
+}
+
+<span class="kw">class</span> <span class="cl">Student</span> <span class="kw">extends</span> <span class="cl">Person</span> {
+    <span class="kw">private</span> <span class="ty">String</span> studentId;   <span class="cm">// cannot change</span>
+
+    <span class="kw">public</span> <span class="cl">Student</span>(<span class="ty">String</span> name, <span class="ty">int</span> age, <span class="ty">String</span> studentId) {
+        <span class="kw">super</span>(name, age);
+        <span class="kw">this</span>.studentId = studentId;
+    }
+
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getStudentId</span>() { <span class="kw">return</span> studentId; }
+}
+
+<span class="kw">class</span> <span class="cl">GraduateStudent</span> <span class="kw">extends</span> <span class="cl">Student</span> {
+    <span class="kw">private</span> <span class="ty">String</span> thesisTitle;  <span class="cm">// private, accessed via getter</span>
+
+    <span class="kw">public</span> <span class="cl">GraduateStudent</span>(<span class="ty">String</span> name, <span class="ty">int</span> age,
+                              <span class="ty">String</span> studentId, <span class="ty">String</span> thesisTitle) {
+        <span class="kw">super</span>(name, age, studentId);
+        <span class="kw">this</span>.thesisTitle = thesisTitle;
+    }
+
+    <span class="kw">public</span> <span class="ty">String</span> <span class="fn">getThesisTitle</span>() { <span class="kw">return</span> thesisTitle; }
+}
+
+<span class="cm">// Fixed main():</span>
+<span class="kw">public</span> <span class="kw">class</span> <span class="cl">Inheritance</span> {
+    <span class="kw">public</span> <span class="kw">static</span> <span class="ty">void</span> <span class="fn">main</span>(<span class="ty">String</span>[] args) {
+        <span class="cl">Student</span> student = <span class="kw">new</span> <span class="cl">Student</span>(<span class="st">"Harun"</span>, <span class="nm">17</span>, <span class="st">"S102"</span>);
+        <span class="cl">GraduateStudent</span> gs = <span class="kw">new</span> <span class="cl">GraduateStudent</span>(<span class="st">"Alif"</span>, <span class="nm">23</span>, <span class="st">"S123"</span>,
+                                                    <span class="st">"AI in Healthcare"</span>);
+        gs.<span class="fn">setAge</span>(<span class="nm">25</span>);                                  <span class="cm">// use setter</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Age: "</span> + gs.<span class="fn">getAge</span>());       <span class="cm">// 25</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Student ID"</span> + gs.<span class="fn">getStudentId</span>()); <span class="cm">// S123</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Thesis Title: "</span> + gs.<span class="fn">getThesisTitle</span>()); <span class="cm">// AI in Cybersecurity</span>
+    }
+}</pre>
+      </div>
+      <div class="callout callout-warn">
+        <div class="callout-label ci">⚠ Expected Output Note</div>
+        <p>The expected output says "AI in Cybersecurity" but the constructor is called with "AI in Healthcare". On the exam, write the constructor call as: <code>new GraduateStudent("Alif", 23, "S123", "AI in Cybersecurity")</code> to match the expected output.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pitfall">
+    <div class="pitfall-head">⚠ Common Pitfalls</div>
+    <ul>
+      <li><strong><code>private</code> is not inherited:</strong> A <code>private</code> field exists in a child object but cannot be accessed by name. Use <code>protected</code> for fields that subclasses need direct access to, or provide getters/setters.</li>
+      <li><strong>Overriding methods cannot reduce visibility:</strong> If parent has <code>public void show()</code>, the child CANNOT declare it as <code>protected void show()</code> — compile error. But parent's <code>protected</code> can become <code>public</code> in child.</li>
+      <li><strong>"You are not allowed to change access modifiers":</strong> In fix-the-code questions, this constraint means you must use getters/setters instead of changing <code>private</code> to <code>public</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- QUICK REFERENCE -->
+<section class="chapter" id="quickref">
+  <div class="ch-eye">Quick Reference</div>
+  <h2 class="ch-title">Exam-Day <em>Cheat Sheet</em></h2>
+
+  <div class="quick-ref-grid">
+    <div class="qr-card">
+      <div class="qr-title">Jagged Array Syntax</div>
+      <code>Type[][] arr = new Type[rows][];</code><br>
+      <code>arr[0] = new Type[2];</code><br>
+      <code>arr[0][0] = new Type(...);</code>
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">Execution Order (per new)</div>
+      1. Static block (class load, once)<br>
+      2. super() resolves<br>
+      3. Instance fields + instance block<br>
+      4. Constructor body
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">this() usage</div>
+      <code>A() { this(6); ... }</code> → delegates to <code>A(int)</code><br>
+      Must be FIRST statement.<br>
+      Cannot co-exist with <code>super()</code>
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">super() usage</div>
+      <code>Child(...) { super(...); ... }</code><br>
+      Must be FIRST statement.<br>
+      Implicit if omitted (calls no-arg parent)
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">Dynamic Dispatch Rule</div>
+      Compiler checks: reference type<br>
+      Runtime uses: actual object type<br>
+      Applies to: instance methods only<br>
+      NOT to: static methods, fields
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">Safe Downcast Pattern</div>
+      <code>if (obj instanceof Square) {</code><br>
+      <code>&nbsp;&nbsp;Square s = (Square) obj;</code><br>
+      <code>}</code>
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">final keyword effects</div>
+      <code>final field</code>: set once (in constructor)<br>
+      <code>final method</code>: cannot be overridden<br>
+      <code>final class</code>: cannot be extended
+    </div>
+    <div class="qr-card">
+      <div class="qr-title">Reference Copy vs New</div>
+      <code>B b2 = b1</code> → SAME object<br>
+      <code>B b2 = new B(b1)</code> → DIFFERENT object<br>
+      <code>b1 = null</code> → only removes b1's pointer
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <h3>Constructor Chain Rules at a Glance</h3>
+  <div class="code-block">
+    <div class="code-header"><div class="code-dots"><div class="code-dot d1"></div><div class="code-dot d2"></div><div class="code-dot d3"></div></div><div class="code-lang">java · constructor chain template</div></div>
+<pre><span class="kw">class</span> <span class="cl">Parent</span> {
+    <span class="cl">Parent</span>(<span class="ty">int</span> x) { <span class="cm">/* ... */</span> }
+}
+
+<span class="kw">class</span> <span class="cl">Child</span> <span class="kw">extends</span> <span class="cl">Parent</span> {
+    <span class="kw">private</span> <span class="ty">String</span> extra;
+
+    <span class="cm">// MUST call super(x) as first line</span>
+    <span class="cl">Child</span>(<span class="ty">int</span> x, <span class="ty">String</span> extra) {
+        <span class="kw">super</span>(x);                  <span class="cm">// ← first line, always</span>
+        <span class="kw">this</span>.extra = extra;
+    }
+
+    <span class="an">@Override</span>                   <span class="cm">// ← always include for overrides</span>
+    <span class="kw">public</span> <span class="ty">void</span> <span class="fn">show</span>() {
+        <span class="kw">super</span>.<span class="fn">show</span>();              <span class="cm">// ← call parent's version if needed</span>
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="st">"Child extra: "</span> + extra);
+    }
+}</pre>
+  </div>
+</section>
+
+<!-- FINAL CHECKLIST -->
+<section class="chapter" id="checklist">
+  <div class="ch-eye">Final Checklist</div>
+  <h2 class="ch-title">Are You <em>Ready?</em></h2>
+
+  <p>Tick each item when you feel confident about it:</p>
+  <ul class="checklist">
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can declare and fill a jagged 2D array of objects using nested loops.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I know the exact execution order: static block → instance init → constructor body.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can trace <code>this()</code> constructor delegation and know when instance blocks run.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can identify all errors in a "fix this code" question (final fields, private access, method vs field syntax).</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can implement a full class hierarchy from a UML diagram with constructors and overridden show() methods.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I understand dynamic dispatch: compiler checks reference type, runtime uses actual type.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can predict which method runs for parent-reference child-object scenarios.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can use <code>instanceof</code> before downcasting and implement printTotalArea-style methods.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I know <code>b2 = b1</code> is a reference copy (same object) and <code>b1 = null</code> doesn't destroy the object.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I can write getters/setters to fix private-field access without changing access modifiers.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I always write <code>super(...)</code> as the first line in child constructors.</li>
+    <li><div class="cb" onclick="toggleCheck(this)"></div>I always write <code>@Override</code> before overriding methods.</li>
+  </ul>
+
+  <div class="callout callout-success" style="margin-top:24px;">
+    <div class="callout-label ci">✓ You're Ready</div>
+    <p>If you can answer all 12 topic sections and trace both the Fall 2025 and Summer 2025 output questions without looking at the answers, you are well-prepared for a full-marks performance. Good luck!</p>
+  </div>
+
+  <div class="footer">
+    <div>CSE 1115 · Object Oriented Programming — Exam Preparation Guide</div>
+    <div style="margin-top:4px;color:var(--text-dim);">United International University · Covers Fall 2025, Summer 2025, Spring 2025</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// SCROLL PROGRESS
+const scrollBar = document.getElementById('scroll-bar');
+const progressFill = document.getElementById('progress-fill');
+const progressLabel = document.getElementById('progress-label');
+window.addEventListener('scroll', () => {
+  const max = document.body.scrollHeight - window.innerHeight;
+  const pct = Math.round((window.scrollY / max) * 100);
+  scrollBar.style.transform = `scaleX(${pct / 100})`;
+  progressFill.style.width = pct + '%';
+  progressLabel.textContent = pct + '% complete';
+  updateNav();
+});
+
+// ACTIVE NAV
+const chapters = document.querySelectorAll('.chapter');
+const navLinks  = document.querySelectorAll('.nav-link');
+function updateNav() {
+  let current = '';
+  chapters.forEach(ch => { if (window.scrollY >= ch.offsetTop - 140) current = ch.id; });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+  });
+}
+
+// FADE IN
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.04 });
+chapters.forEach(ch => observer.observe(ch));
+
+// COPY BUTTONS
+const copyIcon  = `<svg class="copy-icon" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2H3.5A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>`;
+const checkIcon = `<svg class="copy-icon" viewBox="0 0 16 16"><polyline points="3,8 6.5,11.5 13,4.5"/></svg>`;
+document.querySelectorAll('.code-header').forEach(header => {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.innerHTML = copyIcon + 'copy';
+  btn.addEventListener('click', () => {
+    const pre = header.nextElementSibling;
+    const text = pre ? pre.innerText : '';
+    navigator.clipboard.writeText(text).then(() => {
+      btn.innerHTML = checkIcon + 'copied';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.innerHTML = copyIcon + 'copy'; btn.classList.remove('copied'); }, 2000);
+    });
+  });
+  header.appendChild(btn);
+});
+
+// DARK MODE
+const htmlEl = document.documentElement;
+const themeLabel = document.getElementById('theme-label');
+function toggleTheme() {
+  const isDark = htmlEl.classList.toggle('dark');
+  themeLabel.textContent = isDark ? 'Dark mode' : 'Light mode';
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+(function initTheme() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    htmlEl.classList.add('dark');
+    if (themeLabel) themeLabel.textContent = 'Dark mode';
+  }
+})();
+
+// CHECKLIST
+function toggleCheck(el) { el.classList.toggle('checked'); }
+
+// REVEAL ANSWERS
+function revealAnswer(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('show');
+}
+</script>
+</body>
+</html>
